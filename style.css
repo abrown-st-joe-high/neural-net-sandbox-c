@@ -1,0 +1,33 @@
+:root{--blue:#1f6feb;--orange:#e8590c;--red:#d1242f;--green:#0a7d2c;--ink:#111;--bg:#f4f5f7;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px;background:var(--ink);color:#fff}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:2px 0 0;opacity:.85}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;padding:16px;max-width:1500px;margin:auto}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px}
+h2{margin:0 0 10px;font-size:1.15rem}
+canvas{width:100%;max-width:400px;aspect-ratio:1;display:block;margin:10px auto;border:2px solid var(--ink);cursor:crosshair;touch-action:none}
+svg{width:100%;max-width:460px;display:block;margin:auto;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button,select{font:inherit;font-weight:600;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#eee}
+button.a{background:var(--blue);color:#fff}
+button.b{background:var(--orange);color:#fff}
+button.go{background:var(--green);color:#fff}
+label{display:block;margin:10px 0}
+input[type=range]{width:100%}
+.hint{font-size:.9rem;color:#333;margin:6px 0 0}
+.pos{color:var(--blue);font-weight:700}.neg{color:var(--red);font-weight:700}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stats div{flex:1;border:2px solid var(--ink);border-radius:8px;padding:6px;text-align:center;font-size:.85rem}
+.stats b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+#log{border-left:6px solid var(--green);background:#eef7f0;padding:10px;margin-top:8px;min-height:7em}
+/* SVG text */
+.node{fill:#fff;stroke:var(--ink);stroke-width:3}
+.nl{font-size:15px;font-weight:700;text-anchor:middle}
+.bl{font-size:12px;text-anchor:middle;fill:#333}
+.wl,.dl{font-size:13px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dl{fill:var(--green)}
+.hit{stroke:transparent;stroke-width:16;cursor:ns-resize;pointer-events:stroke}
+.hit:hover{stroke:rgba(255,212,0,.35)}

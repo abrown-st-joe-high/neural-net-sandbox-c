@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step-by-Step Neural Net Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Step-by-Step Neural Net Sandbox</h1>
+  <p>Watch every weight update, one point at a time.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>1. Data</h2>
+    <div class="row">
+      <select id="preset" aria-label="Dataset preset">
+        <option value="blank">Empty canvas</option>
+        <option value="linear">Linearly Separable</option>
+        <option value="xor" selected>XOR</option>
+        <option value="circles">Concentric Circles</option>
+        <option value="moons">Two Moons</option>
+      </select>
+      <button id="brush" class="a">Brush: Class A</button>
+      <button id="clear">Clear</button>
+    </div>
+    <canvas id="cv" width="400" height="400"></canvas>
+    <p class="hint">Left-click places the brush class (default Class A, blue). Right-click places the other class (orange).</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Network</h2>
+    <svg id="net" viewBox="0 0 440 340" role="img" aria-label="Network graph"></svg>
+    <p class="hint">Drag a line up or down, or click it to type a weight. <span class="pos">Blue = positive</span>, <span class="neg">red = negative</span>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Training</h2>
+    <label>Hidden nodes: <b id="hv">2</b>
+      <input id="hid" type="range" min="0" max="4" step="1" value="2"></label>
+    <label>Learning rate: <b id="lv">0.100</b>
+      <input id="lrs" type="range" min="-3" max="0.699" step="0.01" value="-1"></label>
+    <label>Auto-train speed: <b id="sv">10</b> epochs/s
+      <input id="spd" type="range" min="1" max="60" step="1" value="10"></label>
+    <div class="stats">
+      <div>Epoch<b id="ep">0</b></div>
+      <div>Loss<b id="loss">-</b></div>
+      <div>Accuracy<b id="acc">-</b></div>
+    </div>
+    <div class="row">
+      <button id="stepPt">Step 1 Point</button>
+      <button id="stepEp">Step 1 Epoch</button>
+      <button id="auto">Auto-Train</button>
+      <button id="reset">Reset Weights</button>
+    </div>
+    <div id="log" aria-live="polite">Press <b>Step 1 Point</b> to see one forward pass and the exact weight changes before they are applied.</div>
+  </section>
+</main>
+<script src="nn.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
